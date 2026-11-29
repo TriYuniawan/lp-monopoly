@@ -1,0 +1,1041 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Monopoli Dunia</title>
+    <meta
+      name="description"
+      content="Main Monopoli keliling dunia bareng teman, di HP masing-masing. Buat room, bagikan kode, lempar dadu, dan kuasai 22 kota dunia."
+    />
+    <meta name="theme-color" content="#2b1a10" />
+    <meta property="og:title" content="Monopoli Dunia" />
+    <meta
+      property="og:description"
+      content="Main Monopoli keliling dunia bareng teman, di HP masing-masing."
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='52' height='52' rx='12' fill='%23f06292' stroke='%23fff' stroke-width='4'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='21' cy='21' r='5'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3Ccircle cx='43' cy='43' r='5'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --wood-dark: #1d110a;
+        --wood: #2b1a10;
+        --wood-light: #5a3620;
+        --frame: #c98a4c;
+        --cream: #fbf6ec;
+        --gold: #ffd166;
+        --gold-deep: #f2c46a;
+        --pink: #ff4fa0;
+        --pink-deep: #e8337f;
+        --green: #23a34a;
+        --text: #fff8ec;
+        --muted: #e7d6bf;
+        --brown: #9b5d3a;
+        --lblue: #3fbdf0;
+        --pinkg: #ec4f9c;
+        --orange: #f7931e;
+        --red: #e53935;
+        --yellow: #f9cf1f;
+        --greeng: #22b268;
+        --dblue: #2d5bd8;
+        --radius: 22px;
+        --gutter: max(16px, env(safe-area-inset-left));
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        overflow-x: clip;
+        background: var(--wood-dark);
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--text);
+        font-family: 'Nunito', system-ui, sans-serif;
+        font-weight: 800;
+        background:
+          radial-gradient(ellipse at 50% 0%, rgba(255, 209, 102, 0.12), transparent 55%),
+          repeating-linear-gradient(
+            97deg,
+            rgba(0, 0, 0, 0.12) 0 2px,
+            transparent 2px 9px,
+            rgba(255, 255, 255, 0.025) 9px 11px,
+            transparent 11px 23px
+          ),
+          linear-gradient(180deg, var(--wood) 0%, var(--wood-dark) 100%);
+        overflow-x: hidden;
+      }
+      a {
+        color: inherit;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: 'Lilita One', 'Nunito', sans-serif;
+        font-weight: 400;
+        letter-spacing: 0.02em;
+        margin: 0;
+      }
+      .wrap {
+        width: min(1120px, 100% - var(--gutter) * 2);
+        margin-inline: auto;
+      }
+
+      /* ---------- tombol ---------- */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5em;
+        padding: 0.7em 1.5em;
+        border: 3px solid #fff;
+        border-radius: 999px;
+        font-family: 'Lilita One', sans-serif;
+        font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+        letter-spacing: 0.04em;
+        color: #fff;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          transform 0.12s,
+          box-shadow 0.12s,
+          filter 0.2s;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .btn:active {
+        transform: translateY(3px);
+      }
+      .btn-play {
+        background: linear-gradient(180deg, #ff7eb6, var(--pink-deep));
+        box-shadow:
+          0 6px 0 #9e1752,
+          0 14px 30px rgba(232, 51, 127, 0.45);
+        animation: pulse 2.2s ease-in-out infinite;
+      }
+      .btn-play:hover {
+        filter: brightness(1.08);
+      }
+      .btn-ghost {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 5px 0 rgba(0, 0, 0, 0.35);
+        font-size: clamp(1rem, 2vw, 1.2rem);
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          box-shadow:
+            0 6px 0 #9e1752,
+            0 14px 30px rgba(232, 51, 127, 0.45);
+        }
+        50% {
+          box-shadow:
+            0 6px 0 #9e1752,
+            0 14px 44px rgba(255, 79, 160, 0.8);
+        }
+      }
+
+      /* ---------- hero ---------- */
+      .hero {
+        min-height: 100svh;
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        align-items: center;
+        gap: clamp(16px, 4vw, 48px);
+        padding: clamp(24px, 5vh, 56px) 0;
+      }
+      .eyebrow {
+        display: inline-flex;
+        gap: 0.45em;
+        align-items: center;
+        padding: 0.35em 0.9em;
+        border-radius: 999px;
+        background: rgba(255, 209, 102, 0.14);
+        border: 1px solid rgba(255, 209, 102, 0.4);
+        color: var(--gold);
+        font-size: 0.85rem;
+        font-weight: 900;
+      }
+      .title {
+        margin-top: 0.35em;
+        font-size: clamp(2.8rem, 8vw, 5.6rem);
+        line-height: 0.95;
+        color: var(--gold);
+        text-shadow:
+          0 4px 0 #a5732a,
+          0 10px 28px rgba(255, 209, 102, 0.35);
+      }
+      .title span {
+        display: block;
+        color: #fff;
+        text-shadow:
+          0 4px 0 #9e1752,
+          0 10px 28px rgba(255, 79, 160, 0.35);
+      }
+      .tagline {
+        margin: 1em 0 1.4em;
+        max-width: 34em;
+        color: var(--muted);
+        font-size: clamp(1rem, 2vw, 1.2rem);
+        line-height: 1.55;
+        font-weight: 700;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5em;
+        margin-bottom: 1.6em;
+      }
+      .chip {
+        padding: 0.4em 0.85em;
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        font-size: 0.9rem;
+      }
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8em;
+        align-items: center;
+      }
+      .hint {
+        margin-top: 1em;
+        color: rgba(231, 214, 191, 0.7);
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+
+      /* ---------- papan mini isometrik ---------- */
+      .stage {
+        position: relative;
+        aspect-ratio: 1;
+        width: 100%;
+        max-width: 540px;
+        justify-self: center;
+        perspective: 1400px;
+      }
+      .board {
+        position: absolute;
+        inset: 9%;
+        display: grid;
+        grid-template-columns: 1.45fr repeat(9, 1fr) 1.45fr;
+        grid-template-rows: 1.45fr repeat(9, 1fr) 1.45fr;
+        gap: 2px;
+        padding: 3.2%;
+        border-radius: 18px;
+        background:
+          repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.08) 0 2px, transparent 2px 13px),
+          linear-gradient(135deg, #d8995a, var(--frame) 45%, #a86f3b);
+        box-shadow:
+          0 2px 0 #e9b781 inset,
+          0 30px 50px rgba(0, 0, 0, 0.55);
+        transform: rotateX(56deg) rotateZ(-45deg);
+        transform-style: preserve-3d;
+        animation: float 6s ease-in-out infinite;
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: rotateX(56deg) rotateZ(-45deg) translateZ(0);
+        }
+        50% {
+          transform: rotateX(56deg) rotateZ(-45deg) translateZ(14px);
+        }
+      }
+      .tile {
+        position: relative;
+        background: var(--cream);
+        border-radius: 3px;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        font-size: clamp(7px, 1.3vw, 12px);
+        box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+      }
+      .tile .strip {
+        position: absolute;
+        background: var(--c);
+      }
+      .tile.s-b .strip {
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 26%;
+      }
+      .tile.s-l .strip {
+        top: 0;
+        bottom: 0;
+        right: 0;
+        width: 26%;
+      }
+      .tile.s-t .strip {
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 26%;
+      }
+      .tile.s-r .strip {
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 26%;
+      }
+      .tile.owned {
+        background: color-mix(in srgb, var(--cream) 62%, var(--own));
+      }
+      .tile.corner {
+        font-size: clamp(9px, 2vw, 18px);
+        background: #e8f4ff;
+      }
+      .tile .lm {
+        position: absolute;
+        font-size: 1.15em;
+        filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.3));
+      }
+      .center {
+        grid-column: 2 / 11;
+        grid-row: 2 / 11;
+        display: grid;
+        place-items: center;
+        position: relative;
+        background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.08), transparent 60%), #6e655a;
+        border-radius: 6px;
+      }
+      .center .logo {
+        font-family: 'Lilita One', sans-serif;
+        color: rgba(255, 255, 255, 0.22);
+        font-size: clamp(14px, 3.4vw, 30px);
+        transform: rotate(45deg);
+        text-align: center;
+        line-height: 1;
+        letter-spacing: 0.06em;
+      }
+      .pawn {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 5.4%;
+        height: 5.4%;
+        transform: translate(var(--x), var(--y));
+        transition: transform 0.3s ease-in-out;
+        transform-style: preserve-3d;
+        pointer-events: none;
+      }
+      .pawn i {
+        position: absolute;
+        inset: 0;
+        border-radius: 50% 50% 45% 45%;
+        background: radial-gradient(circle at 35% 30%, #fff8, transparent 40%), var(--pc);
+        border: 2px solid #fff;
+        box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+        transform: translateZ(6px);
+      }
+      .pawn.hop i {
+        animation: hop 0.3s ease-out;
+      }
+      @keyframes hop {
+        50% {
+          transform: translateZ(22px) scale(1.1);
+        }
+      }
+
+      /* dadu & kas di atas papan (tegak menghadap pengunjung) */
+      .hud {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+      }
+      .hud-in {
+        display: grid;
+        justify-items: center;
+        gap: 10px;
+        transform: translateY(-6%);
+      }
+      .pot {
+        padding: 0.2em 0.9em 0.25em;
+        border-radius: 12px;
+        background: var(--cream);
+        color: #2a2320;
+        border: 2px solid #c8a36a;
+        font-family: 'Lilita One', sans-serif;
+        font-size: clamp(1.1rem, 3.4vw, 1.9rem);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      }
+      .pot small {
+        display: block;
+        margin-top: -0.15em;
+        font-family: 'Nunito', sans-serif;
+        font-size: 0.42em;
+        color: #7a6c60;
+        text-align: center;
+      }
+      .dice {
+        display: flex;
+        gap: 12px;
+        pointer-events: auto;
+        cursor: pointer;
+      }
+      .die {
+        width: clamp(38px, 7vw, 58px);
+        aspect-ratio: 1;
+        border-radius: 22%;
+        background: linear-gradient(145deg, #f78bb4, #e85a92);
+        border: 2px solid #fff;
+        box-shadow:
+          0 5px 0 #b73e70,
+          0 10px 20px rgba(0, 0, 0, 0.35);
+        display: grid;
+        grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+        padding: 14%;
+      }
+      .die b {
+        width: 72%;
+        aspect-ratio: 1;
+        margin: auto;
+        border-radius: 50%;
+        background: #fff;
+        visibility: hidden;
+      }
+      .die b.on {
+        visibility: visible;
+      }
+      .die.roll {
+        animation: roll 0.6s cubic-bezier(0.3, 1.4, 0.6, 1);
+      }
+      @keyframes roll {
+        0% {
+          transform: translateY(-40px) rotate(-260deg) scale(0.8);
+        }
+        70% {
+          transform: translateY(4px) rotate(14deg);
+        }
+        100% {
+          transform: none;
+        }
+      }
+      .float {
+        position: absolute;
+        font-family: 'Lilita One', sans-serif;
+        font-size: clamp(1rem, 3vw, 1.6rem);
+        color: #7cfc9a;
+        text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
+        animation: up 1.4s ease-out forwards;
+        pointer-events: none;
+      }
+      @keyframes up {
+        from {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        to {
+          opacity: 0;
+          transform: translateY(-50px);
+        }
+      }
+      .say {
+        min-height: 1.4em;
+        font-size: clamp(0.8rem, 1.8vw, 0.95rem);
+        color: var(--gold);
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+      }
+
+      /* ---------- seksi ---------- */
+      section {
+        padding: clamp(56px, 9vh, 96px) 0;
+      }
+      .sec-title {
+        font-size: clamp(2rem, 5vw, 3rem);
+        color: var(--gold);
+        text-shadow: 0 3px 0 #a5732a;
+        text-align: center;
+      }
+      .sec-sub {
+        text-align: center;
+        color: var(--muted);
+        font-weight: 700;
+        margin: 0.6em auto 2.2em;
+        max-width: 38em;
+        line-height: 1.5;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+        gap: 16px;
+      }
+      .card {
+        position: relative;
+        padding: 22px 20px;
+        border-radius: var(--radius);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+      }
+      .card .ic {
+        width: 54px;
+        height: 54px;
+        display: grid;
+        place-items: center;
+        border-radius: 16px;
+        font-size: 28px;
+        background: linear-gradient(180deg, #fff3d6, var(--gold-deep));
+        box-shadow: 0 4px 0 #a5732a;
+        margin-bottom: 12px;
+      }
+      .card h3 {
+        font-size: 1.35rem;
+        margin-bottom: 0.35em;
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-weight: 700;
+        line-height: 1.5;
+        font-size: 0.97rem;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+        counter-reset: step;
+      }
+      .step {
+        padding: 22px 20px 20px 74px;
+        position: relative;
+        border-radius: var(--radius);
+        background: rgba(0, 0, 0, 0.28);
+        border: 1px dashed rgba(255, 209, 102, 0.35);
+      }
+      .step::before {
+        counter-increment: step;
+        content: counter(step);
+        position: absolute;
+        left: 18px;
+        top: 18px;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-family: 'Lilita One', sans-serif;
+        font-size: 1.4rem;
+        background: linear-gradient(180deg, #ff7eb6, var(--pink-deep));
+        border: 2px solid #fff;
+        box-shadow: 0 4px 0 #9e1752;
+      }
+      .step h3 {
+        font-size: 1.25rem;
+        margin-bottom: 0.3em;
+      }
+      .step p {
+        margin: 0;
+        color: var(--muted);
+        font-weight: 700;
+        line-height: 1.5;
+      }
+      .cities {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+        gap: 10px;
+      }
+      .city {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: rgba(0, 0, 0, 0.3);
+        border-left: 6px solid var(--c);
+      }
+      .city .fl {
+        font-size: 1.6rem;
+        line-height: 1;
+      }
+      .city b {
+        display: block;
+        font-size: 1rem;
+      }
+      .city small {
+        color: var(--muted);
+        font-weight: 700;
+      }
+      .final {
+        text-align: center;
+        padding: clamp(40px, 7vw, 64px) var(--gutter);
+        border-radius: 28px;
+        background:
+          radial-gradient(circle at 50% 0%, rgba(255, 79, 160, 0.25), transparent 60%),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+      .final h2 {
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        color: #fff;
+        margin-bottom: 0.3em;
+      }
+      .final p {
+        color: var(--muted);
+        font-weight: 700;
+        margin: 0 0 1.6em;
+      }
+      footer {
+        padding: 36px 0 calc(36px + env(safe-area-inset-bottom));
+        text-align: center;
+        color: rgba(231, 214, 191, 0.6);
+        font-weight: 700;
+        font-size: 0.85rem;
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: calc(24px + env(safe-area-inset-bottom));
+        transform: translate(-50%, 20px);
+        opacity: 0;
+        pointer-events: none;
+        padding: 0.7em 1.2em;
+        border-radius: 14px;
+        background: rgba(20, 24, 36, 0.95);
+        border: 2px solid rgba(255, 255, 255, 0.25);
+        color: #fff;
+        font-weight: 800;
+        transition:
+          transform 0.25s,
+          opacity 0.25s;
+        z-index: 10;
+        max-width: calc(100% - 32px);
+        text-align: center;
+      }
+      .toast.show {
+        transform: translate(-50%, 0);
+        opacity: 1;
+      }
+      /* Efek muncul hanya bila JS aktif (tanpa JS konten tetap terlihat). */
+      .js .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.6s,
+          transform 0.6s;
+      }
+      .js .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+
+      @media (max-width: 860px) {
+        .hero {
+          grid-template-columns: 1fr;
+          text-align: center;
+          min-height: auto;
+          padding-top: 28px;
+        }
+        .hero .cta,
+        .hero .chips {
+          justify-content: center;
+        }
+        .tagline {
+          margin-inline: auto;
+        }
+        .stage {
+          max-width: 420px;
+          order: -1;
+        }
+        /* papan miring lebih lebar dari kotaknya: perkecil supaya tidak keluar layar */
+        .board {
+          inset: 15%;
+        }
+        /* papan isometrik pipih: rapatkan ruang kosong di atas & bawahnya */
+        .stage {
+          margin: -14% auto -18%;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+        .js .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="wrap hero">
+        <div>
+          <span class="eyebrow">🌏 Game papan online · gratis</span>
+          <h1 class="title">Monopoli <span>Dunia</span></h1>
+          <p class="tagline">
+            Keliling 22 kota dunia bareng teman, langsung di HP masing-masing. Beli kota, bangun rumah sampai
+            landmark negaranya, tagih sewa, dan jadi yang terkaya!
+          </p>
+          <div class="chips" aria-label="Sekilas">
+            <span class="chip">👥 2–4 pemain</span>
+            <span class="chip">📱 HP masing-masing</span>
+            <span class="chip">🔑 Room dengan kode</span>
+            <span class="chip">🤖 Bisa lawan bot</span>
+          </div>
+          <div class="cta">
+            <a class="btn btn-play" data-play href="#">▶ MAIN SEKARANG</a>
+            <a class="btn btn-ghost" href="#cara-main">Cara main</a>
+          </div>
+          <p class="hint">Paling seru dimainkan mendatar (landscape) di HP.</p>
+        </div>
+
+        <div class="stage" aria-hidden="true">
+          <div class="board" id="board">
+            <div class="center">
+              <div class="logo">MONOPOLI<br />DUNIA</div>
+            </div>
+          </div>
+          <div class="hud">
+            <div class="hud-in">
+              <div class="pot"><span id="pot">11M600</span><small>Kas Parkir Bebas</small></div>
+              <div class="dice" id="dice" title="Ketuk untuk melempar">
+                <div class="die" id="d1"></div>
+                <div class="die" id="d2"></div>
+              </div>
+              <div class="say" id="say"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section id="fitur" class="wrap">
+        <h2 class="sec-title reveal">Kenapa seru?</h2>
+        <p class="sec-sub reveal">
+          Aturan Monopoli yang biasa dimainkan di Indonesia, dengan bumbu kejutan dan peta dunia.
+        </p>
+        <div class="grid">
+          <article class="card reveal">
+            <div class="ic">🗺️</div>
+            <h3>22 kota, 22 negara</h3>
+            <p>Dari Jakarta sampai Kairo. Asia termurah dekat START, Eropa dan Afrika paling mahal.</p>
+          </article>
+          <article class="card reveal">
+            <div class="ic">🏛️</div>
+            <h3>Landmark negara</h3>
+            <p>
+              Bangun 4 rumah, lalu landmark: Monas, Menara Eiffel, Taj Mahal, Patung Liberty, dan lainnya.
+            </p>
+          </article>
+          <article class="card reveal">
+            <div class="ic">📱</div>
+            <h3>Main dari HP sendiri</h3>
+            <p>Tiap pemain melihat papan dari sisinya sendiri. Undang teman lewat kode room atau WhatsApp.</p>
+          </article>
+          <article class="card reveal">
+            <div class="ic">✈️</div>
+            <h3>Bumbu kejutan</h3>
+            <p>World Travel, Festival Kota (sewa ×8), Bonus Game tebak kartu, sampai Mode Tim 2 lawan 2.</p>
+          </article>
+          <article class="card reveal">
+            <div class="ic">💰</div>
+            <h3>Sewa & strategi</h3>
+            <p>
+              Tagih sewa, kumpulkan kompleks warna, jual aset ke bank saat kepepet, atau tukar kota dengan
+              teman.
+            </p>
+          </article>
+          <article class="card reveal">
+            <div class="ic">🎲</div>
+            <h3>Adil untuk semua</h3>
+            <p>Dadu diacak di server, bukan di HP. Tidak ada yang bisa mengatur hasil lemparan.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="cara-main" class="wrap">
+        <h2 class="sec-title reveal">Cara main</h2>
+        <p class="sec-sub reveal">Cuma butuh satu menit untuk mulai.</p>
+        <div class="steps">
+          <div class="step reveal">
+            <h3>Buat room</h3>
+            <p>Tekan Main Sekarang, isi nama panggilan, lalu buat room. Kamu jadi room master.</p>
+          </div>
+          <div class="step reveal">
+            <h3>Ajak teman</h3>
+            <p>Bagikan kode 6 huruf atau undangan WhatsApp. Teman tinggal tekan Siap.</p>
+          </div>
+          <div class="step reveal">
+            <h3>Lempar & kuasai dunia</h3>
+            <p>Lempar dadu, beli kota, bangun landmark. Pemain terakhir yang belum bangkrut menang!</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="kota" class="wrap">
+        <h2 class="sec-title reveal">Keliling dunia</h2>
+        <p class="sec-sub reveal">Setiap kota punya landmark negaranya sendiri.</p>
+        <div class="cities" id="cities"></div>
+      </section>
+
+      <section class="wrap">
+        <div class="final reveal">
+          <h2>Siap jadi yang terkaya?</h2>
+          <p>Buat room sekarang dan ajak teman-temanmu.</p>
+          <a class="btn btn-play" data-play href="#">▶ MAIN SEKARANG</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap">Monopoli Dunia · Dibuat untuk main bareng teman 🎲</footer>
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+      document.documentElement.classList.add('js');
+      // ===== ATUR DI SINI: alamat permainan untuk semua tombol "MAIN SEKARANG" =====
+      const PLAY_URL = 'https://LINK-MAIN-KAMU';
+      // ===========================================================================
+
+      const configured = /^https?:\/\//.test(PLAY_URL) && !PLAY_URL.includes('LINK-MAIN-KAMU');
+      const toast = (text) => {
+        const el = document.getElementById('toast');
+        el.textContent = text;
+        el.classList.add('show');
+        clearTimeout(toast.t);
+        toast.t = setTimeout(() => el.classList.remove('show'), 2600);
+      };
+      document.querySelectorAll('[data-play]').forEach((a) => {
+        if (configured) a.href = PLAY_URL;
+        a.addEventListener('click', (e) => {
+          if (!configured) {
+            e.preventDefault();
+            toast('Link main belum diatur: isi PLAY_URL di bagian <script>.');
+          }
+        });
+      });
+
+      // ----- data papan (sama dengan game: 40 petak, 22 kota) -----
+      const C = {
+        brown: 'var(--brown)',
+        lblue: 'var(--lblue)',
+        pink: 'var(--pinkg)',
+        orange: 'var(--orange)',
+        red: 'var(--red)',
+        yellow: 'var(--yellow)',
+        green: 'var(--greeng)',
+        dblue: 'var(--dblue)',
+      };
+      const CITIES = {
+        1: ['Jakarta', '🇮🇩', 'brown', 'Monas'],
+        3: ['Bangkok', '🇹🇭', 'brown', 'Wat Arun'],
+        6: ['Kuala Lumpur', '🇲🇾', 'lblue', 'Menara Petronas'],
+        8: ['Singapura', '🇸🇬', 'lblue', 'Marina Bay Sands'],
+        9: ['Sydney', '🇦🇺', 'lblue', 'Gedung Opera'],
+        11: ['Beijing', '🇨🇳', 'pink', 'Kuil Surga'],
+        13: ['Seoul', '🇰🇷', 'pink', 'Menara N Seoul'],
+        14: ['Tokyo', '🇯🇵', 'pink', 'Pagoda Sensō-ji'],
+        16: ['Mumbai', '🇮🇳', 'orange', 'Taj Mahal'],
+        18: ['Istanbul', '🇹🇷', 'orange', 'Hagia Sophia'],
+        19: ['Dubai', '🇦🇪', 'orange', 'Burj Khalifa'],
+        21: ['Lima', '🇵🇪', 'red', 'Machu Picchu'],
+        23: ['Buenos Aires', '🇦🇷', 'red', 'Obelisco'],
+        24: ['Rio de Janeiro', '🇧🇷', 'red', 'Cristo Redentor'],
+        26: ['Mexico City', '🇲🇽', 'yellow', 'Chichén Itzá'],
+        27: ['Toronto', '🇨🇦', 'yellow', 'CN Tower'],
+        29: ['New York', '🇺🇸', 'yellow', 'Patung Liberty'],
+        31: ['Roma', '🇮🇹', 'green', 'Colosseum'],
+        32: ['Paris', '🇫🇷', 'green', 'Menara Eiffel'],
+        34: ['London', '🇬🇧', 'green', 'Big Ben'],
+        37: ['Nairobi', '🇰🇪', 'dblue', 'KICC'],
+        39: ['Kairo', '🇪🇬', 'dblue', 'Piramida Giza'],
+      };
+      const OTHER = {
+        0: '🏁',
+        10: '🚔',
+        20: '🚗',
+        30: '👮',
+        2: '🎁',
+        17: '🎁',
+        33: '🎁',
+        7: '❓',
+        22: '❓',
+        36: '❓',
+        4: '💸',
+        38: '💎',
+        5: '✈️',
+        15: '✈️',
+        25: '✈️',
+        35: '✈️',
+        12: '⚡',
+        28: '💧',
+      };
+      const LANDMARK_ICON = { 1: '🗼', 9: '🎭', 19: '🏙️', 24: '⛰️', 29: '🗽', 32: '🗼', 39: '🔺', 34: '🕰️' };
+      const PLAYERS = ['#e8423a', '#2f7de1'];
+
+      // Posisi grid (kolom, baris) petak i; START di kanan bawah, jalan ke kiri.
+      const cell = (i) =>
+        i <= 10
+          ? [11 - i, 11]
+          : i <= 20
+            ? [1, 11 - (i - 10)]
+            : i <= 30
+              ? [1 + (i - 20), 1]
+              : [11, 1 + (i - 30)];
+      const side = (i) => (i < 10 ? 's-b' : i < 20 ? 's-l' : i < 30 ? 's-t' : 's-r');
+
+      const board = document.getElementById('board');
+      const tiles = [];
+      for (let i = 0; i < 40; i++) {
+        const t = document.createElement('div');
+        const [col, row] = cell(i);
+        t.className = `tile ${side(i)}${i % 10 === 0 ? ' corner' : ''}`;
+        t.style.gridColumn = col;
+        t.style.gridRow = row;
+        const city = CITIES[i];
+        if (city) {
+          t.style.setProperty('--c', C[city[2]]);
+          t.innerHTML = `<i class="strip"></i><span>${city[1]}</span>`;
+        } else {
+          t.innerHTML = `<span>${OTHER[i] ?? ''}</span>`;
+        }
+        board.appendChild(t);
+        tiles.push(t);
+      }
+      // Beberapa kota sudah dimiliki & ber-landmark, supaya papan terlihat "hidup".
+      [
+        [9, 0],
+        [24, 1],
+        [29, 0],
+        [32, 1],
+        [39, 0],
+        [6, 1],
+        [16, 0],
+      ].forEach(([i, p]) => {
+        tiles[i].classList.add('owned');
+        tiles[i].style.setProperty('--own', PLAYERS[p]);
+        if (LANDMARK_ICON[i])
+          tiles[i].insertAdjacentHTML('beforeend', `<span class="lm">${LANDMARK_ICON[i]}</span>`);
+      });
+
+      // ----- bidak, dadu, dan giliran otomatis -----
+      const pct = (i, k) => {
+        const [col, row] = cell(i);
+        // 11 kolom: pojok 1.45 bagian, tengah 9 × 1 bagian (+padding 3.2%).
+        const unit = 94 / (1.45 * 2 + 9);
+        const center = (n) => 3 + (n === 1 ? 1.45 / 2 : n === 11 ? 1.45 * 1.5 + 9 : 1.45 + (n - 1.5)) * unit;
+        const off = k ? 1.6 : -1.6;
+        return [center(col) + off, center(row) + off];
+      };
+      const pawns = PLAYERS.map((color, k) => {
+        const el = document.createElement('div');
+        el.className = 'pawn';
+        el.style.setProperty('--pc', color);
+        el.innerHTML = '<i></i>';
+        board.appendChild(el);
+        return { el, pos: 0, k };
+      });
+      const place = (p) => {
+        const [x, y] = pct(p.pos, p.k);
+        // translate dalam % ukuran bidak: konversi dari % papan.
+        p.el.style.setProperty('--x', `${(x / 5.4) * 100 - 50}%`);
+        p.el.style.setProperty('--y', `${(y / 5.4) * 100 - 50}%`);
+      };
+      pawns.forEach(place);
+
+      const PIPS = {
+        1: [4],
+        2: [0, 8],
+        3: [0, 4, 8],
+        4: [0, 2, 6, 8],
+        5: [0, 2, 4, 6, 8],
+        6: [0, 2, 3, 5, 6, 8],
+      };
+      const dieEls = [document.getElementById('d1'), document.getElementById('d2')];
+      dieEls.forEach((d) => (d.innerHTML = '<b></b>'.repeat(9)));
+      const showDie = (d, v) =>
+        [...d.children].forEach((b, i) => b.classList.toggle('on', PIPS[v].includes(i)));
+      showDie(dieEls[0], 3);
+      showDie(dieEls[1], 4);
+
+      const say = document.getElementById('say');
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let turn = 0;
+      let busy = false;
+
+      function floatText(text) {
+        const f = document.createElement('div');
+        f.className = 'float';
+        f.textContent = text;
+        document.querySelector('.hud-in').appendChild(f);
+        setTimeout(() => f.remove(), 1500);
+      }
+
+      async function play() {
+        if (busy) return;
+        busy = true;
+        const a = 1 + Math.floor(Math.random() * 6);
+        const b = 1 + Math.floor(Math.random() * 6);
+        dieEls.forEach((d) => {
+          d.classList.remove('roll');
+          void d.offsetWidth;
+          d.classList.add('roll');
+        });
+        showDie(dieEls[0], a);
+        showDie(dieEls[1], b);
+        const p = pawns[turn % 2];
+        say.textContent = `${p.k ? 'Biru' : 'Merah'} melempar ${a} + ${b} = ${a + b}`;
+        await sleep(reduced ? 50 : 650);
+        for (let s = 0; s < a + b; s++) {
+          p.pos = (p.pos + 1) % 40;
+          place(p);
+          p.el.classList.remove('hop');
+          void p.el.offsetWidth;
+          p.el.classList.add('hop');
+          if (p.pos === 0) floatText('+2M');
+          await sleep(reduced ? 20 : 300);
+        }
+        const city = CITIES[p.pos];
+        if (city) say.textContent = `${p.k ? 'Biru' : 'Merah'} singgah di ${city[1]} ${city[0]}`;
+        turn += 1;
+        busy = false;
+      }
+      document.getElementById('dice').addEventListener('click', play);
+      if (!reduced) setInterval(() => document.visibilityState === 'visible' && play(), 3600);
+      setTimeout(play, 900);
+
+      // ----- daftar kota -----
+      document.getElementById('cities').innerHTML = Object.values(CITIES)
+        .map(
+          ([name, flag, g, lm]) =>
+            `<div class="city reveal" style="--c:${C[g]}"><span class="fl">${flag}</span><span><b>${name}</b><small>🏛 ${lm}</small></span></div>`,
+        )
+        .join('');
+
+      // ----- muncul saat di-scroll -----
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('in');
+              io.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.12 },
+      );
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>
